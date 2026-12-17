@@ -1,0 +1,24 @@
+{
+  "name": "expense-tracker",
+  "version": "1.0.0",
+  "description": "A command-line application to manage personal expenses",
+  "type": "module",
+  "bin": {
+    "expense-tracker": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "node --input-type=module -e \"import http from 'node:http'; http.createServer((_, res) => { res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end('Expense Tracker CLI ready. Run expense-tracker --help in the terminal.'); }).listen(3000, '0.0.0.0', () => console.log('Listening on port 3000'));\"",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
